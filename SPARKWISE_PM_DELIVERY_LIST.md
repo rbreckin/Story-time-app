@@ -274,7 +274,7 @@
 | Task | Date completed | What we did (short) | Key files / places | How to verify again | If it breaks, check |
 |------|----------------|---------------------|--------------------|----------------------|----------------------|
 | 1 | 2025-02-09 | Added folder structure (src/components, src/lib, prompts), .env.example, README; ran npm install, prisma generate, npm run build. | sparkwise-app: package.json, next.config.js, src/app/page.tsx, layout.tsx, src/components/, src/lib/, prompts/, .env.example, README.md | npm install; copy .env.example to .env, set DATABASE_URL; npx prisma generate; npm run dev; open http://localhost:3000 | npm install and npm run dev from sparkwise-app/; if port in use try another port; if page blank check browser console |
-| 2 | | | | Run migration; see Build Log Task 2 | |
+| 2 | 2025-02-10 | Supabase PostgreSQL connected; ran prisma db push; schema (User, Story, Segment) in sync. | sparkwise-app/.env (DATABASE_URL), prisma/schema.prisma, Supabase dashboard | Run npx prisma db push from sparkwise-app; confirm "in sync" | Confirm .env has pooler URI (port 6543); re-run prisma db push if schema changed |
 | 3 | | | | Open DESIGN_SYSTEM.md | |
 | 4 | | | | Open USER_FLOW.md | |
 | 5 | | | | Sign up, sign in, open Create story | |
