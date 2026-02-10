@@ -1,0 +1,53 @@
+// Spark-Wise schema: User, Story, Segment, Subscription
+// See SPARKWISE_PROJECT_OVERVIEW_1.md for product model
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  createdAt     DateTime @default(now())
+  trialStartedAt DateTime? // null = not started; set on first sign-in
+  subscriptionId String?  // Stripe subscription ID when paid
+  subscriptionStatus String? // active, canceled, past_due, etc.
+  stories       Story[]
+}
+
+model Story {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  status      String   @default("draft") // draft, generating, ready, failed
+  ageRange    String   // "3-4" | "5-6"
+  lessonKey   String   // e.g. big-feelings, trying-again
+  characterName String
+  challengeLevel String? @default("medium") // low, medium, high
+  title       String?  // generated or derived
+  imageUrl    String?  // character illustration URL
+  parentNotesJson String? // JSON: skill, tips, framework
+  feedbackThumbs Int?   // 1 = up, -1 = down, null = none
+  feedbackFlags String? // JSON array: inappropriate, off-lesson, repetitive, etc.
+  isFavorite  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  segments    Segment[]
+}
+
+model Segment {
+  id        String   @id @default(cuid())
+  storyId   String
+  story     Story   @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  index     Int     // 0, 1, 2 for 3 segments
+  text      String  @db.Text
+  choiceA   String? // choice text after this segment (null for last segment)
+  choiceB   String?
+  createdAt DateTime @default(now())
+
+  @@unique([storyId, index])
+}

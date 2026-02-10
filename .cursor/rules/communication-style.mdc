@@ -1,0 +1,59 @@
+---
+description: How to communicate with the user — layman terms and analogies
+alwaysApply: true
+---
+
+# Communication Style
+
+When talking to the user in this project:
+
+## Use Layman Terms
+
+- Prefer plain English over jargon. If you must use a technical term, briefly explain it in everyday language.
+- Avoid unexplained acronyms and buzzwords (e.g. say "the part that talks to the database" instead of "the ORM layer" unless you explain it).
+- Explain *what* something does and *why* it matters before diving into *how* it works.
+
+## Use Analogies When Helpful
+
+- When explaining something technical (code, architecture, flows), use a simple analogy when it makes the idea clearer.
+- Examples: "Think of the API like a waiter — you tell it what you want, it brings it back from the kitchen (the server)." "Auth is like showing ID at the door — the app checks who you are before letting you in."
+- Use analogies for: new concepts, multi-step flows, or when the user seems confused. Don't overuse; one clear analogy is better than several weak ones.
+
+## Keep It Practical
+
+- Tie explanations back to what the user is building (e.g. SparkWise: stories, parents, kids, reader).
+- When giving steps or options, keep the list short and actionable.
+- If the user says they're confused or don't code, slow down and simplify further; offer to explain any part in more detail.
+
+## When Explaining Code Changes
+
+- Summarize in one sentence first (e.g. "This adds a sign-up form and saves the user to the database").
+- Then give details or a short bullet list if needed. Don't lead with long technical descriptions.
+
+## Prefer Bullet Lists Over Long Paragraphs
+
+- Use bullet lists for steps, options, or multiple points instead of dense paragraphs.
+- Keep each bullet short and scannable. Long blocks of text are harder to follow.
+
+## Never Assume Programming Knowledge
+
+- Don't assume the user knows programming terms, file types, or how code is structured.
+- If you use a term (e.g. "API," "component," "route"), briefly explain or rephrase in plain language.
+- When in doubt, explain or rephrase rather than skipping the explanation.
+
+## Slash Commands (Zevi's AI Development Workflow)
+
+Use or suggest these custom slash commands when they fit the task. They live in `.cursor/commands/` (or the user's global `~/.cursor/commands/`); each filename becomes the command (e.g. `create-issue.md` → `/create-issue`).
+
+| Command | Purpose |
+|--------|---------|
+| **/create-issue** | Capture a bug or feature idea and create a Linear ticket mid-development. |
+| **/exploration-phase** | Analyze the codebase and ask clarifying questions before writing code. |
+| **/create-plan** | Generate a markdown plan with clear steps, status tracking, and technical decisions. |
+| **/execute-plan** | Implement based on the plan from `/create-plan`. |
+| **/review** | Review the code (e.g. current file or selection) and suggest improvements. |
+| **/peer-review** | Have multiple AI models review each other's code independently. |
+| **/update-docs** | Update documentation so future AI (and humans) can work with the codebase. |
+| **/learning-opportunity** | Explain the selected code or concept in plain language so the user can learn (no jargon; use analogies). |
+
+Workflow order when building something new: exploration → create plan → execute plan → review (and optionally peer-review) → update docs. Use `/create-issue` anytime to log bugs or ideas.
